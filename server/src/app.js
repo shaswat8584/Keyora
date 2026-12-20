@@ -3,6 +3,9 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 
+import { env } from "./config/env.js";
+import { notFound, errorHandler } from "./middlewares/error.middleware.js";
+
 const app = express();
 
 // Security middleware
@@ -11,17 +14,19 @@ app.use(helmet());
 // CORS configuration
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: env.CLIENT_URL,
     credentials: true,
   }),
 );
 
 // Request logging
-app.use(morgan("dev"));
+if (env.NODE_ENV === "development") {
+  app.use(morgan("dev"));
+}
 
 // Body parsers
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "1mb" }));
+app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 
 // Health check
 app.get("/api/health", (req, res) => {
@@ -30,5 +35,13 @@ app.get("/api/health", (req, res) => {
     message: "Keyora API is running",
   });
 });
+
+// API routes will be registered here
+
+// Unknown routes
+app.use(notFound);
+
+// Global error handler
+app.use(errorHandler);
 
 export default app;
