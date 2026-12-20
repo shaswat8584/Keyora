@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
+    "migrate": "node database/migrate.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
