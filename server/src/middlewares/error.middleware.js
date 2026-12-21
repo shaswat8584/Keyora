@@ -85,6 +85,20 @@ const errorHandler = (err, req, res, next) => {
     message = "Request body is too large";
   }
 
+  // Unsupported character set
+  else if (err.type === "charset.unsupported") {
+    statusCode = 415;
+    code = "UNSUPPORTED_CHARSET";
+    message = "Unsupported request character set";
+  }
+
+  // Unsupported content encoding
+  else if (err.type === "encoding.unsupported") {
+    statusCode = 415;
+    code = "UNSUPPORTED_ENCODING";
+    message = "Unsupported request content encoding";
+  }
+
   // Room booking conflict
   else if (
     err.code === "23P01" &&

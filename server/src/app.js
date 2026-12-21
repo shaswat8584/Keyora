@@ -2,8 +2,12 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+
 import { env } from "./config/env.js";
 import sessionMiddleware from "./config/session.js";
+
+import authRoutes from "./routes/auth.routes.js";
+
 import { notFound, errorHandler } from "./middlewares/error.middleware.js";
 
 const app = express();
@@ -39,7 +43,8 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// API routes will be registered here
+// API routes
+app.use("/api/auth", authRoutes);
 
 // Unknown routes
 app.use(notFound);
