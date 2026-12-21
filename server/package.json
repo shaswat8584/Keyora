@@ -9,12 +9,14 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "migrate": "node database/migrate.js",
+    "setup:manager": "node scripts/setupManager.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@inquirer/prompts": "^10.0.1",
     "bcrypt": "^6.0.0",
     "connect-pg-simple": "^10.0.0",
     "cors": "^2.8.6",

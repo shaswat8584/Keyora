@@ -1,8 +1,8 @@
-import "dotenv/config";
 import app from "./src/app.js";
 import { connectDB } from "./src/config/db.js";
+import { env } from "./src/config/env.js";
 
-const PORT = process.env.PORT || 5000;
+const PORT = env.PORT;
 
 const startServer = async () => {
   try {
